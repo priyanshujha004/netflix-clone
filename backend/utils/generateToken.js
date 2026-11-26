@@ -9,12 +9,19 @@ const refreshSecret = () => process.env.REFRESH_TOKEN_SECRET || process.env.JWT_
 const accessTtl = () => process.env.ACCESS_TOKEN_TTL || '15m';
 const refreshTtl = () => process.env.REFRESH_TOKEN_TTL || '7d';
 
-const cookieBase = () => ({
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.COOKIE_SAME_SITE,
-    path: '/',
-});
+const cookieBase = () => {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const sameSite = process.env.COOKIE_SAME_SITE
+        ? process.env.COOKIE_SAME_SITE.toLowerCase()
+        : (isProduction ? 'none' : 'lax');
+
+    return {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite,
+        path: '/',
+    };
+};
 
 
 const tokenExpiry = (token) => new Date(jwt.decode(token).exp * 1000);

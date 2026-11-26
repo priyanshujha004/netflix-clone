@@ -1,7 +1,7 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
@@ -10,18 +10,18 @@ import movieRoutes from './routes/movieRoutes.js';
 import genreRoutes from './routes/genreRoutes.js';
 import { generalLimiter, searchLimiter } from './middleware/rateLimiter.js';
 
-
-// Load env vars
-dotenv.config();
-console.log('Access Token  :', process.env.ACCESS_TOKEN_TTL)
+console.log('Access Token  :', process.env.ACCESS_TOKEN_TTL);
 console.log('Refresh Token :', process.env.REFRESH_TOKEN_TTL);
 
 const app = express();
 
+// Trust proxy for reverse proxies / load balancers (e.g. Render, Heroku)
+app.set('trust proxy', 1);
+
 // Middleware
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
     app.use(cors({
@@ -59,8 +59,17 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5001;
 
-await connectDB();
+// Start server only after database connects successfully
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(PORT, () => {
+            console.log(`Server Running on Port ${PORT}`);
+        });
+    } catch (error) {
+        console.error(`Database connection failed. Server not started: ${error.message}`);
+        process.exit(1);
+    }
+};
 
-app.listen(PORT, () => {
-    console.log(`Server Running on Port ${PORT}`);
-});
+startServer();
