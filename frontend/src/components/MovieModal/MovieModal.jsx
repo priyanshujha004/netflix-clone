@@ -44,17 +44,17 @@ const MovieModal = ({ movie, onClose, onCastClick }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto hide-scrollbar"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#141414] rounded-xl shadow-2xl overflow-y-auto border border-zinc-800 my-auto transform transition-all duration-300 scale-100"
+        className="relative w-full max-w-4xl max-h-[95vh] sm:max-h-[90vh] bg-[#141414] rounded-xl shadow-2xl overflow-y-auto hide-scrollbar border border-zinc-800 my-auto transform transition-all duration-300 scale-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition transform hover:scale-110 border border-zinc-700"
+          className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-20 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition transform hover:scale-110 border border-zinc-700 cursor-pointer"
           aria-label="Close modal"
         >
           <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -62,8 +62,8 @@ const MovieModal = ({ movie, onClose, onCastClick }) => {
           </svg>
         </button>
 
-        {/* Hero Banner */}
-        <HeroBanner movie={movie} details={details} />
+        {/* Hero Banner — key forces remount on movie change, stopping previous player */}
+        <HeroBanner key={movie.id} movie={movie} details={details} />
 
         {/* Content Details */}
         {loading ? (

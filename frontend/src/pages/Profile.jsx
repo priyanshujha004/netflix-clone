@@ -15,8 +15,8 @@ function Profile() {
   };
 
   return (
-    <section className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-[#141414]">
-      <div className="w-full max-w-md bg-black/80 border border-gray-800 backdrop-blur-md rounded-lg p-8 sm:p-10 shadow-2xl">
+    <section className="min-h-[80vh] flex items-center justify-center px-3 sm:px-4 py-8 sm:py-12 bg-[#141414]">
+      <div className="w-full max-w-md bg-black/80 border border-gray-800 backdrop-blur-md rounded-lg p-5 sm:p-8 md:p-10 shadow-2xl">
         <div className="flex items-center gap-4 mb-8 pb-6 border-b border-gray-800">
           <div className="w-16 h-16 rounded bg-[#E50914] flex items-center justify-center text-white font-black text-2xl shadow-lg">
             {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}

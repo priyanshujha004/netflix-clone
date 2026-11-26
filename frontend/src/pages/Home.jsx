@@ -193,33 +193,35 @@ function Home() {
   };
 
   return (
-    <section className="home flex flex-col items-center py-8 px-4 bg-[#141414] text-white min-h-screen">
+    <section className="home flex flex-col items-center py-6 sm:py-8 px-3 sm:px-6 lg:px-8 bg-[#141414] text-white min-h-screen">
       <div className="w-full max-w-7xl mx-auto">
         {/* Unified Search Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 pb-6 border-b border-zinc-800">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6 pb-6 border-b border-zinc-800">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-white flex items-center gap-3">
-              <span className="w-1.5 h-8 bg-[#E50914] rounded-full inline-block"></span>
-              {activeMode === 'popular' && 'Trending & Popular'}
-              {activeMode === 'discover' && 'Filtered Discover'}
-              {activeMode === 'search' && `Search Results for "${searchQuery}"`}
-              {activeMode === 'cast' && `Results for ${actorInfo?.name || searchQuery}`}
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2.5 sm:gap-3">
+              <span className="w-1.5 h-6 sm:h-8 bg-[#E50914] rounded-full inline-block shrink-0"></span>
+              <span>
+                {activeMode === 'popular' && 'Trending & Popular'}
+                {activeMode === 'discover' && 'Filtered Discover'}
+                {activeMode === 'search' && `Search Results for "${searchQuery}"`}
+                {activeMode === 'cast' && `Results for ${actorInfo?.name || searchQuery}`}
+              </span>
             </h1>
-            <p className="text-gray-400 text-sm mt-1">
+            <p className="text-gray-400 text-xs sm:text-sm mt-1">
               Search by title, actor, or genre from a single search box.
             </p>
           </div>
 
           {/* Unified Single Search Input */}
-          <form onSubmit={handleUnifiedSearch} className="flex w-full md:w-auto min-w-[320px] sm:min-w-[440px] gap-2">
+          <form onSubmit={handleUnifiedSearch} className="flex w-full md:w-auto md:min-w-[340px] lg:min-w-[420px] max-w-full gap-2">
             <Input
               type="text"
-              placeholder="Search by movie title, actor, or cast name..."
+              placeholder="Search movies, actors, or cast..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1"
+              className="flex-1 min-w-0"
             />
-            <Button type="submit" variant="primary" className="whitespace-nowrap px-6">
+            <Button type="submit" variant="primary" className="whitespace-nowrap px-4 sm:px-6 shrink-0">
               Search
             </Button>
           </form>

@@ -21,12 +21,12 @@ const CreditsFooter = ({ details }) => {
   const languages = details.spoken_languages?.map((l) => l.english_name || l.name).join(', ') || 'English';
 
   return (
-    <div className="border-t border-zinc-800 p-6 bg-[#0f0f0f] rounded-b-xl text-xs space-y-4">
+    <div className="border-t border-zinc-800 p-4 sm:p-6 bg-[#0f0f0f] rounded-b-xl text-xs space-y-4">
       <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">
         About <span className="text-white">{details.title}</span>
       </h3>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         <div>
           <span className="text-gray-500 block mb-1">Director</span>
           <span className="text-gray-300 font-medium">{director}</span>

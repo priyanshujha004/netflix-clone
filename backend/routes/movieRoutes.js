@@ -74,7 +74,12 @@ router.get('/trailer', async (req, res) => {
 
     // Fetch movie videos
     const videoRes = await fetch(`${TMDB_BASE_URL}/movie/${targetMovieId}/videos?api_key=${TMDB_API_KEY}`);
-    if (!videoRes.ok) throw new Error(`TMDB videos status ${videoRes.status}`);
+    if (!videoRes.ok) {
+      if (videoRes.status === 404) {
+        return res.status(404).json({ error: 'Trailer not found' });
+      }
+      throw new Error(`TMDB videos status ${videoRes.status}`);
+    }
     const videoData = await videoRes.json();
 
     const results = videoData.results || [];
@@ -96,8 +101,8 @@ router.get('/trailer', async (req, res) => {
     setCache(cacheKey, payload);
     res.json(payload);
   } catch (error) {
-    console.error('Error fetching movie trailer:', error.message);
-    res.status(500).json({ error: 'Failed to fetch trailer' });
+    console.warn('Error fetching movie trailer:', error.message);
+    res.status(404).json({ error: 'Trailer not found', message: error.message });
   }
 });
 

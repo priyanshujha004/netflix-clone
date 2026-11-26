@@ -27,8 +27,8 @@ function Signup() {
   };
 
   return (
-    <section className="min-h-[85vh] flex items-center justify-center px-4 py-12 bg-[#141414]">
-      <div className="w-full max-w-md bg-black/80 border border-gray-800 backdrop-blur-md rounded-lg p-8 sm:p-10 shadow-2xl">
+    <section className="min-h-[85vh] flex items-center justify-center px-3 sm:px-4 py-8 sm:py-12 bg-[#141414]">
+      <div className="w-full max-w-md bg-black/80 border border-gray-800 backdrop-blur-md rounded-lg p-5 sm:p-8 md:p-10 shadow-2xl">
         <h1 className="text-3xl font-bold text-white mb-6 text-left">Create Account</h1>
         {error && <p className="mb-4 text-sm text-red-500 bg-red-950/40 p-3 rounded border border-red-800">{error}</p>}
 

@@ -60,7 +60,7 @@ const ContentDetails = ({ movie, details, onCastClick }) => {
   const vibeTags = getVibeTags(genres);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-6 text-gray-200">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 p-4 sm:p-6 text-gray-200">
       {/* Left Column (60% / 2 cols) */}
       <div className="md:col-span-2 space-y-4">
         {/* Match & Metadata Row */}

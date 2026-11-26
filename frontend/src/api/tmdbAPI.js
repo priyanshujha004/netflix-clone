@@ -185,33 +185,49 @@ export const fetchMovieTrailer = async ({ id, title, year }) => {
     if (year) params.year = year;
 
     const response = await axiosInstance.get('/movies/trailer', { params });
-    return response.data;
-  } catch (err) {
-    console.warn('Backend Trailer Request Failed, Trying Fallback', err.message);
-    let targetId = id;
-    if (!targetId && title) {
-      let searchUrl = `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`;
-      if (year) searchUrl += `&primary_release_year=${encodeURIComponent(year)}`;
-      const sRes = await fetch(searchUrl);
-      const sData = await sRes.json();
-      if (sData.results && sData.results.length > 0) {
-        targetId = sData.results[0].id;
-      }
+    if (response.data?.videoKey) {
+      return response.data;
     }
-    if (!targetId) throw new Error('Trailer Not Found');
+  } catch (err) {
+    // If backend confirmed trailer not found (404), return empty payload cleanly
+    if (err.response?.status === 404) {
+      return { videoKey: null, youtubeUrl: null, notFound: true };
+    }
+    console.warn('Backend Trailer Request Failed, Trying Fallback', err.message);
 
-    const vRes = await fetch(`${TMDB_BASE_URL}/movie/${targetId}/videos?api_key=${TMDB_API_KEY}`);
-    const vData = await vRes.json();
-    const results = vData.results || [];
-    const trailer =
-      results.find((v) => v.site === 'YouTube' && v.type === 'Trailer') ||
-      results.find((v) => v.site === 'YouTube');
+    try {
+      let targetId = id;
+      if (!targetId && title) {
+        let searchUrl = `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`;
+        if (year) searchUrl += `&primary_release_year=${encodeURIComponent(year)}`;
+        const sRes = await fetch(searchUrl);
+        const sData = await sRes.json();
+        if (sData.results && sData.results.length > 0) {
+          targetId = sData.results[0].id;
+        }
+      }
+      if (!targetId) return { videoKey: null, youtubeUrl: null, notFound: true };
 
-    if (!trailer || !trailer.key) throw new Error('Trailer Not Found');
+      const vRes = await fetch(`${TMDB_BASE_URL}/movie/${targetId}/videos?api_key=${TMDB_API_KEY}`);
+      if (!vRes.ok) return { videoKey: null, youtubeUrl: null, notFound: true };
+      const vData = await vRes.json();
+      const results = vData.results || [];
+      const trailer =
+        results.find((v) => v.site === 'YouTube' && v.type === 'Trailer') ||
+        results.find((v) => v.site === 'YouTube');
 
-    return {
-      videoKey: trailer.key,
-      youtubeUrl: `https://www.youtube.com/watch?v=${trailer.key}`
-    };
+      if (!trailer || !trailer.key) {
+        return { videoKey: null, youtubeUrl: null, notFound: true };
+      }
+
+      return {
+        videoKey: trailer.key,
+        youtubeUrl: `https://www.youtube.com/watch?v=${trailer.key}`
+      };
+    } catch {
+      return { videoKey: null, youtubeUrl: null, notFound: true };
+    }
   }
+
+  return { videoKey: null, youtubeUrl: null, notFound: true };
 };
