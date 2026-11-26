@@ -6,7 +6,7 @@ export const REFRESH_COOKIE = 'refreshToken';
 
 const accessSecret = () => process.env.ACCESS_TOKEN_SECRET || process.env.JWT_SECRET;
 const refreshSecret = () => process.env.REFRESH_TOKEN_SECRET || process.env.JWT_SECRET;
-const accessTtl = () => process.env.ACCESS_TOKEN_TTL || '15m';
+const accessTtl = () => process.env.ACCESS_TOKEN_TTL || '1h';
 const refreshTtl = () => process.env.REFRESH_TOKEN_TTL || '7d';
 
 const cookieBase = () => {
